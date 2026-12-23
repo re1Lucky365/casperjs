@@ -1,3 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPOS=(
+  "adpbetty-one-way-vault"
+  "sovereign-global-law-hub"
+  "Brandy-lynn-snyder-studio"
+  "Versatile-Ui"
+  "raspberry-deploy-template"
+  "ldaputils"
+)
+
+for repo in "${REPOS[@]}"; do
+  if [[ -d "$repo/.git" ]]; then
+    echo "=== $repo ==="
+    git -C "$repo" remote -v
+    git -C "$repo" status -sb
+    git -C "$repo" log -n 1 --show-signature || true
+    echo
+  fi
+done
+
+
 # CasperJS
 
 [![Build Status](https://travis-ci.org/casperjs/casperjs.svg?branch=master)](https://travis-ci.org/casperjs/casperjs)
